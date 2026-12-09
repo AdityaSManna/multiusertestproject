@@ -58,8 +58,7 @@ class HomeController extends Controller
         return redirect()->route('homes.main')
             ->with('success', 'Home updated successfully!');
     }
-
-    // Delete home
+     // Delete home
     public function destroy(Home $home)
     {
         $home->delete();
