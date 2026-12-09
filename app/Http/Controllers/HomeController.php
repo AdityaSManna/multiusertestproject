@@ -6,11 +6,11 @@ use Illuminate\Http\Request;
 class HomeController extends Controller
 {
     // Display all homes
-    public function index()
+    public function main()
     {
         $homes = Home::latest()->get();
 
-        return view('homes.index', compact('homes'));
+        return view('homes.main', compact('homes'));
     }
 
     // Show create form
@@ -29,7 +29,7 @@ class HomeController extends Controller
 
         Home::create($validated);
 
-        return redirect()->route('homes.index')
+        return redirect()->route('homes.main')
             ->with('success', 'Home created successfully!');
     }
 
@@ -55,7 +55,7 @@ class HomeController extends Controller
 
         $home->update($validated);
 
-        return redirect()->route('homes.index')
+        return redirect()->route('homes.main')
             ->with('success', 'Home updated successfully!');
     }
 
@@ -64,7 +64,7 @@ class HomeController extends Controller
     {
         $home->delete();
 
-        return redirect()->route('homes.index')
+        return redirect()->route('homes.main')
             ->with('success', 'Home deleted successfully!');
     }
 }
