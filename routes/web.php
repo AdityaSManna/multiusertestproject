@@ -7,4 +7,8 @@ Route::get('/', function () {
     return redirect()->route('homes.index');
 });
 
+Route::get('/login', function () {
+    return view('login');
+});
+
 Route::resource('homes', HomeController::class);
