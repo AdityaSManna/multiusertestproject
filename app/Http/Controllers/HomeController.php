@@ -45,25 +45,5 @@ class HomeController extends Controller
         return view('homes.edit', compact('home'));
     }
 
-    // Update home
-    public function update(Request $request, Home $home)
-    {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-        ]);
-
-        $home->update($validated);
-
-        return redirect()->route('homes.main')
-            ->with('success', 'Home updated successfully!');
-    }
-     // Delete home
-    public function destroy(Home $home)
-    {
-        $home->delete();
-
-        return redirect()->route('homes.main')
-            ->with('success', 'Home deleted successfully!');
-    }
+   
 }
